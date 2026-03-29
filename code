@@ -1,0 +1,43 @@
+budget=float(input("Enter your total budget"))
+file_name="expense.txt"
+total_expense = 0
+count = 0
+
+while True:
+    print("/nMenu")
+    print("1.Add daily expense")
+    print("2.Show total expense")
+    print("3.Show remaining balance")
+
+    choise = input ("Enter your choise: ")
+    if choice =="1":
+          expense = floeat(input("Enter expense amount:"))
+
+          file=open(file_name,"a")
+          file.write(str(expense) + "\n")
+          file.close()
+
+          total_expense = total_expense + expense
+          count = count+1
+
+          print("Expense added successfully!")
+
+    elif choice == "2":
+        print("Total expense:", total_expense)
+
+    elif choice == "3":
+        remaining = budget - total_expense
+        print("Remaining balance:", remaining)
+
+        
+        if remaining < (budget * 0.3):
+            print("Warning: Expenses are increasing!")
+        else:
+            print("Good job! Expenses are within budget.")
+
+    elif choice == "4":
+        print("Thank you for using Expense Tracker")
+        break
+
+    else:
+        print("Invalid choice! Please try again.")
